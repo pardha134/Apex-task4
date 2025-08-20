@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroShop | Product Catalog</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --primary-dark: #2667cc;
+            --secondary: #8338ec;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --border-radius: 10px;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #3a86ff, #8338ec);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .search-bar {
+            display: flex;
+            width: 50%;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background: #2d3748;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content Layout */
+        .content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .filter-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .reset-btn:hover {
+            color: var(--secondary);
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-group-title i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .filter-options {
+            list-style: none;
+        }
+
+        .filter-option {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-option input {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-option label:hover {
+            color: var(--primary);
+        }
+
+        .price-range {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .price-input {
+            width: 45%;
+            padding: 8px 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+        }
+
+        /* Sorting Controls */
+        .sorting-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .results-count {
+            color: var(--gray);
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sort-label {
+            font-weight: 500;
+        }
+
+        .sort-select {
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-right: 8px;
+        }
+
+        .rating-count {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .discount {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        .add-to-cart {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(58, 134, 255, 0.4);
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+
+        .pagination-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--light-gray);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .pagination-btn:hover, .pagination-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #2d3748;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-bar {
+                width: 100%;
+            }
+            
+            .sorting-controls {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>ElectroShop</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for products...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-icons">
+                    <button class="icon-btn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="icon-btn">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="icon-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge">5</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="content">
+            <!-- Filter Section -->
+            <aside class="filter-section">
+                <div class="filter-header">
+                    <h2 class="filter-title">Filters</h2>
+                    <button class="reset-btn">Reset All</button>
+                </div>
+                
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title"><i class="fas fa-list"></i> Categories</h3>
+                    <ul class="filter-options">
+                        <li class="filter-option">
+                            <input type="checkbox" id="laptops" checked>
+                            <label for="laptops">Laptops & Computers</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="phones">
+                            <label for="phones">Smartphones</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="tablets">
+                            <label for="tablets">Tablets</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="cameras">
+                            <label for="cameras">Cameras</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="audio">
+                            <label for="audio">Audio Devices</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="wearables">
+                            <label for="wearables">Wearables</label>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title"><i class="fas fa-tag"></i> Price Range</h3>
+                    <input type="range" min="0" max="5000" value="3000" class="price-slider">
+                    <div class="price-range">
+                        <input type="number" min="0" max="5000" value="0" class="price-input" id="min-price">
+                        <input type="number" min="0" max="5000" value="3000" class="price-input" id="max-price">
+                    </div>
+                </div>
+                
+                <!-- Brand Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title"><i class="fas fa-copyright"></i> Brands</h3>
+                    <ul class="filter-options">
+                        <li class="filter-option">
+                            <input type="checkbox" id="apple">
+                            <label for="apple">Apple</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="samsung">
+                            <label for="samsung">Samsung</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="dell">
+                            <label for="dell">Dell</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="hp">
+                            <label for="hp">HP</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="sony">
+                            <label for="sony">Sony</label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="lg">
+                            <label for="lg">LG</label>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h3 class="filter-group-title"><i class="fas fa-star"></i> Customer Rating</h3>
+                    <ul class="filter-options">
+                        <li class="filter-option">
+                            <input type="checkbox" id="rating5">
+                            <label for="rating5">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="rating4">
+                            <label for="rating4">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i> & Up
+                                </div>
+                            </label>
+                        </li>
+                        <li class="filter-option">
+                            <input type="checkbox" id="rating3">
+                            <label for="rating3">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i> & Up
+                                </div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            
+            <!-- Product Listing -->
+            <main>
+                <!-- Sorting Controls -->
+                <div class="sorting-controls">
+                    <div class="results-count">Showing 12 of 48 products</div>
+                    <div class="sort-options">
+                        <span class="sort-label">Sort by:</span>
+                        <select class="sort-select" id="sort-by">
+                            <option value="featured">Featured</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="rating">Customer Rating</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Product Grid -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination-btn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <button class="pagination-btn">4</button>
+                    <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ElectroShop</h3>
+                    <p>Your one-stop destination for all electronic gadgets and accessories. We offer the latest technology at competitive prices.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Laptops & Computers</a></li>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Tablets</a></li>
+                        <li><a href="#">Cameras</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, San Francisco</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@electroshop.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ElectroShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            { id: 1, name: "MacBook Pro 16\"", category: "Laptops & Computers", price: 2499, discount: 2699, rating: 4.8, reviews: 124, brand: "Apple", image: "macbook", featured: true, new: true },
+            { id: 2, name: "Samsung Galaxy S23 Ultra", category: "Smartphones", price: 1199, discount: 1299, rating: 4.7, reviews: 89, brand: "Samsung", image: "samsung", featured: true, new: true },
+            { id: 3, name: "Dell XPS 15", category: "Laptops & Computers", price: 1799, discount: 1999, rating: 4.6, reviews: 76, brand: "Dell", image: "dell", featured: false, new: false },
+            { id: 4, name: "Sony WH-1000XM5 Headphones", category: "Audio Devices", price: 349, discount: 399, rating: 4.9, reviews: 210, brand: "Sony", image: "sony", featured: true, new: false },
+            { id: 5, name: "iPad Pro 12.9\"", category: "Tablets", price: 1099, discount: 1199, rating: 4.7, reviews: 92, brand: "Apple", image: "ipad", featured: false, new: true },
+            { id: 6, name: "Canon EOS R5", category: "Cameras", price: 3899, discount: 4299, rating: 4.8, reviews: 45, brand: "Canon", image: "canon", featured: true, new: false },
+            { id: 7, name: "Apple Watch Series 8", category: "Wearables", price: 399, discount: 449, rating: 4.6, reviews: 187, brand: "Apple", image: "watch", featured: false, new: false },
+            { id: 8, name: "LG OLED C2 65\" TV", category: "TVs", price: 1899, discount: 2199, rating: 4.9, reviews: 134, brand: "LG", image: "lg", featured: true, new: true },
+            { id: 9, name: "HP Spectre x360", category: "Laptops & Computers", price: 1399, discount: 1499, rating: 4.5, reviews: 67, brand: "HP", image: "hp", featured: false, new: false },
+            { id: 10, name: "Bose QuietComfort Earbuds", category: "Audio Devices", price: 279, discount: 299, rating: 4.7, reviews: 156, brand: "Bose", image: "bose", featured: false, new: true },
+            { id: 11, name: "Samsung Galaxy Tab S8", category: "Tablets", price: 699, discount: 749, rating: 4.6, reviews: 82, brand: "Samsung", image: "samsung-tab", featured: true, new: false },
+            { id: 12, name: "Nikon Z7 II", category: "Cameras", price: 2999, discount: 3299, rating: 4.8, reviews: 38, brand: "Nikon", image: "nikon", featured: false, new: true }
+        ];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('products-grid');
+        const sortSelect = document.getElementById('sort-by');
+        const minPriceInput = document.getElementById('min-price');
+        const maxPriceInput = document.getElementById('max-price');
+        const priceSlider = document.querySelector('.price-slider');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            
+            // Event listeners for sorting
+            sortSelect.addEventListener('change', () => {
+                const sortedProducts = sortProducts([...products], sortSelect.value);
+                renderProducts(sortedProducts);
+            });
+            
+            // Event listeners for price filtering
+            minPriceInput.addEventListener('input', filterProducts);
+            maxPriceInput.addEventListener('input', filterProducts);
+            priceSlider.addEventListener('input', () => {
+                maxPriceInput.value = priceSlider.value;
+                filterProducts();
+            });
+            
+            // Event listeners for category filters
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', filterProducts);
+            });
+        });
+
+        // Render products to the grid
+        function renderProducts(productsArray) {
+            productsGrid.innerHTML = '';
+            
+            if (productsArray.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productsArray.forEach(product => {
+                const discountPercentage = Math.round(((product.discount - product.price) / product.discount) * 100);
+                
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    ${product.new ? '<div class="badge-tag">NEW</div>' : ''}
+                    ${discountPercentage > 0 ? `<div class="badge-tag" style="background: #ff4757; left: ${product.new ? '90px' : '15px'};">SAVE ${discountPercentage}%</div>` : ''}
+                    
+                    <div class="product-image">
+                        <img src="https://placehold.co/300x300/3a86ff/white?text=${product.image.replace(' ', '+')}" alt="${product.name}">
+                    </div>
+                    
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-name">${product.name}</h3>
+                        
+                        <div class="product-rating">
+                            <div class="stars">
+                                ${getStarRating(product.rating)}
+                            </div>
+                            <span class="rating-count">(${product.reviews})</span>
+                        </div>
+                        
+                        <div class="product-price">
+                            <div>
+                                <span class="price">$${product.price}</span>
+                                ${product.discount > product.price ? `<span class="discount">$${product.discount}</span>` : ''}
+                            </div>
+                            <button class="add-to-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Sort products based on selected criteria
+        function sortProducts(products, criteria) {
+            switch(criteria) {
+                case 'price-low':
+                    return products.sort((a, b) => a.price - b.price);
+                case 'price-high':
+                    return products.sort((a, b) => b.price - a.price);
+                case 'rating':
+                    return products.sort((a, b) => b.rating - a.rating);
+                case 'newest':
+                    return products.filter(p => p.new).concat(products.filter(p => !p.new));
+                default:
+                    return products.sort((a, b) => (b.featured - a.featured) || (b.new - a.new));
+            }
+        }
+
+        // Filter products based on selected filters
+        function filterProducts() {
+            const minPrice = parseInt(minPriceInput.value) || 0;
+            const maxPrice = parseInt(maxPriceInput.value) || 5000;
+            
+            const selectedCategories = Array.from(document.querySelectorAll('input[type="checkbox"][id^="category"]:checked'))
+                .map(checkbox => checkbox.nextElementSibling.textContent);
+            
+            const selectedBrands = Array.from(document.querySelectorAll('input[type="checkbox"][id^="brand"]:checked'))
+                .map(checkbox => checkbox.nextElementSibling.textContent);
+            
+            const filteredProducts = products.filter(product => {
+                // Price filter
+                if (product.price < minPrice || product.price > maxPrice) return false;
+                
+                // Category filter
+                if (selectedCategories.length > 0 && !selectedCategories.includes(product.category)) return false;
+                
+                // Brand filter
+                if (selectedBrands.length > 0 && !selectedBrands.includes(product.brand)) return false;
+                
+                return true;
+            });
+            
+            const sortedProducts = sortProducts([...filteredProducts], sortSelect.value);
+            renderProducts(sortedProducts);
+            
+            // Update results count
+            document.querySelector('.results-count').textContent = 
+                `Showing ${filteredProducts.length} of ${products.length} products`;
+        }
+
+        // Generate star rating HTML
+        function getStarRating(rating) {
+            let stars = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (halfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        // Initialize the page with products
+        renderProducts(products);
+    </script>
+</body>
+</html>
